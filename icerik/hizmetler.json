@@ -6,7 +6,7 @@
   "kisa": "Personel servisi",
   "gorsel": "personel",
   "arac_tip": "Minibüs, midibüs veya otobüs",
-  "ozet": "Çalışanlarınızı evlerine yakın duraklardan alıp iş yerine götüren düzenli servis.",
+  "ozet": "Kurumsal servis çözümleriyle çalışanlarınızı güvenle ve zamanında işe ulaştırıyoruz.",
   "baslik": "Servis, mesainin ilk dakikasıdır.",
   "metin": [
    "Personelin güne nasıl başladığını servis belirler. Bu yüzden önce adres listenize ve vardiya saatlerinize bakar, güzergâhı ona göre çizeriz.",
@@ -41,7 +41,7 @@
   "kisa": "Okul servisi",
   "gorsel": "okul",
   "arac_tip": "Minibüs veya midibüs",
-  "ozet": "Öğrencileri okul dönemi boyunca evden okula, okuldan eve taşıyan servis.",
+  "ozet": "Öğrencilerimizin güvenliğini ön planda tutarak, ailelerin içini rahatlatan, düzenli ve konforlu okul servis hizmetleri sağlıyoruz.",
   "baslik": "Veli kapıda bekler, servis saatinde gelir.",
   "metin": [
    "Okul servisinde en önemli şey alışkanlıktır: aynı saat, aynı durak. Güzergâhı okul açılmadan önce adreslere göre hazırlarız.",
@@ -76,7 +76,7 @@
   "kisa": "Kongre ve seminer",
   "gorsel": "kongre",
   "arac_tip": "Midibüs veya otobüs",
-  "ozet": "Katılımcıları havalimanı, otel ve etkinlik salonu arasında taşıyan araçlar.",
+  "ozet": "Toplantı, etkinlik, organizasyon ve özel programlar için ihtiyaca uygun ulaşım çözümleri sunuyoruz.",
   "baslik": "Program saatinde başlasın.",
   "metin": [
    "Kongre günü herkes aynı saatte aynı kapıda olmak ister. Oturum saatlerini, otelleri ve katılımcı sayısını alır, araçları buna göre sıraya koyarız.",
@@ -146,7 +146,7 @@
   "kisa": "VIP transfer",
   "gorsel": "vip",
   "arac_tip": "Minibüs",
-  "ozet": "Havalimanı, otel ve toplantı adresleri arasında size ayrılmış şoförlü araç.",
+  "ozet": "Lüks ve konforlu araçlarımız, profesyonel sürücülerimiz ve kişiye özel hizmet anlayışımızla havalimanı transferleri, iş seyahatleri, özel davetler, toplantılar ve şehir içi veya şehirler arası yolculuklarınızda güvenli ve prestijli bir ulaşım deneyimi sağlıyoruz.",
   "baslik": "Uçaktan inin, gerisini düşünmeyin.",
   "metin": [
    "Misafirinizi havalimanında karşılamak ya da ekibinizi toplantıya götürmek için size özel bir araç planlarız.",
