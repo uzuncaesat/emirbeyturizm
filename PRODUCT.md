@@ -17,7 +17,7 @@ Emirbey Turizm carries people with its own minibuses, midibuses and coaches. The
 
 ## Capabilities and Constraints
 - Six services: personel, okul, kongre & seminer, doğa & kültür turları, VIP transfer, filo kiralama.
-- Vehicles: minibüs, midibüs, otobüs. No cars, ever.
+- Passenger transport vehicles: minibüs, midibüs, otobüs. Rental (filo kiralama) also offers passenger cars and double cab pickups (confirmed by the user).
 - Primary action (confirmed): short quote form that opens WhatsApp with the message ready, to 0532 364 24 41.
 - Multi-page (confirmed): home, about, fleet, six service pages, contact.
 - Company facts confirmed by the client (icerik/firma-verisi.json): since 1993, İzmit / Kocaeli, serves Kocaeli, İstanbul and Sakarya, 20 vehicles (10/5/5), about 500 passengers a day, 5 corporate customers.

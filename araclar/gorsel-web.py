@@ -26,7 +26,7 @@ def logo():
     q=Image.new('RGBA',(256,256),'white');k=200/max(e.size);e=e.resize((round(e.width*k),round(e.height*k)),Image.LANCZOS);q.paste(e,((256-e.width)//2,(256-e.height)//2),e);q.convert('RGB').save(O+'ikon.png')
 if __name__=='__main__':
     os.makedirs(O,exist_ok=True)
-    N='ana-filo okul personel studyo-kirmizi otobus midibus vip kongre tur kiralama'.split()
+    N='ana-filo okul personel studyo-kirmizi otobus midibus vip kongre tur kiralama binek ciftkabin'.split()
     with T(6) as t:
         r=[t.submit(foto,n) for n in N]+[t.submit(dek,p) for p in glob.glob('gorseller/dekupe/*.png')]+[t.submit(gok),t.submit(logo)]
         [x.result() for x in r]

@@ -18,6 +18,7 @@ d=lambda k:e(str(F[k]['deger']))
 HARITA='https://www.google.com/maps/search/?api=1&amp;query='+__import__('urllib.parse',fromlist=['quote']).quote('Emirbey Turizm '+F['adres']['deger'])
 POSTA=f'<a href="mailto:{d("eposta")}">{d("eposta")}</a>'
 ADRES=f'<a href="{HARITA}" target="_blank" rel="noopener">{d("adres")}</a>'
+SITE='https://emirbeyturizm.vercel.app/'  # alan adı bağlanınca yalnız burası değişir
 TEL='0532 364 24 41';TELH='tel:+905323642441';WA='https://wa.me/905323642441'
 I={'tel':'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
 'pin':'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
@@ -75,7 +76,7 @@ def sayfa(ad,baslik,acik,govde):
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(baslik)}</title><meta name="description" content="{e(acik)}">
 {"" if YAYIN else '<meta name="robots" content="noindex">'}
-<meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(acik)}"><meta property="og:image" content="assets/img/paylasim.jpg"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(acik)}"><meta property="og:image" content="{SITE}assets/img/paylasim.jpg"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{"" if ad=="index.html" else ad}"><link rel="canonical" href="{SITE}{"" if ad=="index.html" else ad}"><meta property="og:locale" content="tr_TR">
 <link rel="icon" href="assets/img/ikon.png"><link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/stil.css"><script type="application/ld+json">{ld}</script></head>
 <body>{ust(ad)}<main id="icerik">{govde}</main>{alt()}<script src="assets/site.js" defer></script></body></html>""")
@@ -99,18 +100,20 @@ sayfa('index.html','Emirbey Turizm | Personel, okul, tur ve VIP taşımacılık'
 <div class="metin"><h2>Planlı ve düzenli operasyon</h2><p>Her taşımanın arkasında bir plan vardır. Nereden nereye, kaç kişi ve hangi saatte sorularının cevabını sizden alır, güzergâhı ve aracı buna göre hazırlarız.</p><p>Vardiya değişikliği, yeni durak veya ek araç ihtiyacı gibi durumlarda planı sizinle birlikte güncelleriz.</p><div class="dugmeler"><a class="dugme" href="iletisim.html">İletişime geçin</a><a class="dugme cizgi" href="filo.html">Filomuz</a></div></div></div></section>
 <section class="bolum"><div class="kap ikili"><div class="metin"><h2>Biz kimiz</h2><p>{b["metin"][0]}</p>{satir([("kalkan","Güven","Yolcularımızın beklentisi temiz ve güvenli bir araçtır."),("saat","Dakiklik","Planlarımızı mesai, ders ve program saatlerine göre yaparız."),("ekip","Kuruma özel hizmet","Araç tipini ve güzergâhı ihtiyacınıza göre belirleriz.")])}<a class="dugme" href="hakkimizda.html">Hakkımızda {ik("ok")}</a></div>
 <div class="kolaj">{foto("studyo-kirmizi","Emirbey Turizm logolu bir otobüs ve iki minibüs","(max-width:900px) 90vw, 600px")}{foto("kongre","Kongre merkezi önünde Emirbey Turizm otobüsü","300px")}{foto("tur","Kapadokya’da Emirbey Turizm aracı","300px")}</div></div></section>{yorum}{cta()}""")
+KIRA=[('binek','Binek araç','Ofis, satış ve yönetim ekipleri için günlük kullanım.'),('ciftkabin','Çift kabin kamyonet','Şantiye ve saha ekipleri için: ekip kabinde, malzeme kasada.'),('okul','Minibüs','Ekip ve grup ulaşımı için 16+1 koltuk.')]
+kira=f'<section class="bolum gri"><div class="kap"><div class="orta"><h2>Kiralık araçlarımız</h2><p>Midibüs ve otobüs için <a href="filo.html">filomuza</a> bakabilirsiniz.</p></div><div class="kartlar">'+''.join(f'<div class="kart sade">{foto(n,"Emirbey Turizm logolu beyaz "+t.lower(),"(max-width:700px) 92vw, 410px")}<h3>{t}</h3><p>{m}</p></div>' for n,t,m in KIRA)+'</div></div></section>'
 # --- Hizmet sayfaları
 for h in H:
     yan=''.join(f'<li><a href="{x["slug"]}.html"{" aria-current=page" if x is h else ""}>{ik(x["ikon"])}{x["ad"]}</a></li>' for x in H)
     sayfa(h['slug']+'.html',f'{h["ad"]} | Emirbey Turizm',h['ozet']+' WhatsApp’tan hızlıca teklif alın.',bant(h['ad'],h['ozet'],h['gorsel'],' <span aria-hidden="true">/</span> <a href="index.html#hizmetler">Hizmetlerimiz</a>')+f"""
 <section class="bolum"><div class="kap icerikli"><article class="metin"><h2>{h["baslik"]}</h2>{''.join(f"<p>{p}</p>" for p in h["metin"])}<p><b>Uygun araç:</b> <a href="filo.html">{h["arac_tip"]}</a></p>
 <h2 class="ara">Teklif için gerekli bilgiler</h2>{satir([(i,a,t) for i,(a,t) in zip(("tik",)*3,h["liste"])])}</article>
-<aside><nav class="yan-menu" aria-label="Hizmetler"><h2>Hizmetlerimiz</h2><ul>{yan}</ul></nav><div class="yan-tel"><h2>Hemen arayın</h2><p>Sorularınız için bize ulaşın.</p><a href="{TELH}">{ik("tel")}{TEL}</a></div></aside></div></section>{cta(h["id"])}""")
+<aside><nav class="yan-menu" aria-label="Hizmetler"><h2>Hizmetlerimiz</h2><ul>{yan}</ul></nav><div class="yan-tel"><h2>Hemen arayın</h2><p>Sorularınız için bize ulaşın.</p><a href="{TELH}">{ik("tel")}{TEL}</a></div></aside></div></section>{kira if h["id"]=="kiralama" else ""}{cta(h["id"])}""")
 # --- Filo
 kap=json.dumps([[x['tip'],int(x['koltuk'].split('+')[0]),x['gorsel']] for x in filo],ensure_ascii=False)
 sayfa('filo.html','Filomuz: minibüs, midibüs ve otobüs | Emirbey Turizm','Emirbey Turizm filosundaki minibüs, midibüs ve otobüsler. Kişi sayınızı seçin, size uygun aracı görün.',bant('Filomuz','Minibüs, midibüs ve otobüslerden oluşan araç parkımız.','ana-filo')+f"""
 <section class="bolum gri"><div class="kap"><div class="secici" data-kap="{e(kap)}"><div><h2>Size hangi araç uygun?</h2><label for="kac">Yolcu sayısını seçin</label><input type="range" id="kac" min="1" max="120" value="16"></div><div class="sonuc"><output for="kac">16</output><span>yolcu</span><p aria-live="polite"><a href="#minibus">1 minibüs yeterli</a></p></div></div></div></section>
-<section class="bolum"><div class="kap filolar">{''.join(f'''<article class="filo" id="{x["gorsel"]}"><div class="pano-gorsel">{arac(K[x["gorsel"]][0],"Emirbey Turizm logolu beyaz "+x["tip"].lower(),"(max-width:900px) 88vw, 640px")}</div><div><h2>{x["tip"]}</h2><p>{K[x["gorsel"]][1]}</p><dl><div><dt>Koltuk</dt><dd>{x["koltuk"]}</dd></div><div><dt>Filodaki adet</dt><dd>{x["adet"]}</dd></div></dl>{liste(K[x["gorsel"]][2])}</div></article>''' for x in filo)}</div></section>{cta()}""")
+<section class="bolum"><div class="kap filolar">{''.join(f'''<article class="filo" id="{x["gorsel"]}"><div class="pano-gorsel">{arac(K[x["gorsel"]][0],"Emirbey Turizm logolu beyaz "+x["tip"].lower(),"(max-width:900px) 88vw, 640px")}</div><div><h2>{x["tip"]}</h2><p>{K[x["gorsel"]][1]}</p><dl><div><dt>Koltuk</dt><dd>{x["koltuk"]}</dd></div><div><dt>Filodaki adet</dt><dd>{x["adet"]}</dd></div></dl>{liste(K[x["gorsel"]][2])}</div></article>''' for x in filo)}<p class="orta">Binek araç ve çift kabin kamyonet için <a href="filo-kiralama.html">filo kiralama</a> sayfamıza bakın.</p></div></section>{cta()}""")
 # --- Hakkımızda
 sayfa('hakkimizda.html','Hakkımızda | Emirbey Turizm','Emirbey Turizm personel, okul, kongre, tur ve VIP ulaşımında minibüs, midibüs ve otobüsle hizmet verir.',bant('Hakkımızda','Personel, okul, kongre, tur ve VIP ulaşımında kurumsal hizmet.','ana-filo')+f"""
 <section class="bolum"><div class="kap ikili"><div class="metin"><h2>{b["baslik"]}</h2>{''.join(f"<p>{p}</p>" for p in b["metin"])}</div><div class="kolaj">{foto("studyo-kirmizi","Emirbey Turizm logolu bir otobüs ve iki minibüs","(max-width:900px) 90vw, 600px")}{foto("personel","Personel servisi aracı","300px")}{foto("okul","Okul servisi aracı","300px")}</div></div></section>

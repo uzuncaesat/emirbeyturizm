@@ -180,17 +180,17 @@
   "ad": "Filo kiralama",
   "kisa": "Filo kiralama",
   "gorsel": "kiralama",
-  "arac_tip": "Minibüs, midibüs veya otobüs",
-  "ozet": "İşletmeniz için kısa ya da uzun süreli minibüs, midibüs ve otobüs kiralama.",
+  "arac_tip": "Binek, çift kabin kamyonet, minibüs, midibüs veya otobüs",
+  "ozet": "İşletmeniz için kısa ya da uzun süreli binek araç, çift kabin kamyonet, minibüs, midibüs ve otobüs kiralama.",
   "baslik": "İhtiyacınız kadar araç, ihtiyacınız kadar süre.",
   "metin": [
    "Sezonluk yoğunluk, yeni bir şantiye ya da uzun süreli bir proje için araç satın almanız gerekmez. İhtiyacınız olan aracı, ihtiyacınız olan süre için kiralarsınız.",
-   "Kaç araç gerektiğinden emin değilseniz taşıyacağınız kişi sayısını yazın, uygun dağılımı biz önerelim."
+   "Saha ekibiniz için çift kabin kamyonet, ofis için binek araç, toplu ulaşım için minibüs, midibüs veya otobüs seçebilirsiniz. Emin değilseniz ihtiyacınızı yazın, uygun aracı biz önerelim."
   ],
   "liste": [
    [
     "Araç tipi ve adedi",
-    "Emin değilseniz kişi sayısını yazın."
+    "Örneğin 2 binek, 1 çift kabin."
    ],
    [
     "Kiralama süresi",
