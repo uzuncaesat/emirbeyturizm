@@ -54,7 +54,6 @@ def ust(ak):
     a=lambda s,t:f'<a href="{s}"{" aria-current=page" if s==ak else ""}>{t}</a>'
     hs=' secili' if any(h['slug']+'.html'==ak for h in H) else ''
     return f"""<a class="atla" href="#icerik">İçeriğe geç</a>
-<div class="bar"><div class="kap"><a href="{TELH}">{ik("tel")}{TEL}</a><a class="adr" href="{HARITA}" target="_blank" rel="noopener">{ik("pin")}{d("adres")}</a><span class="sag">{ik("saat")}{d("calismaSaatleri")}</span></div></div>
 <header class="ust"><div class="kap"><a class="marka" href="index.html" aria-label="Emirbey Turizm ana sayfa"><img src="assets/img/logo.webp" width="640" height="153" alt="Emirbey Turizm"></a>
 <nav id="menu" aria-label="Ana menü">{a("index.html","Ana Sayfa")}{a("hakkimizda.html","Kurumsal")}<div class="hz"><button type="button" class="{hs.strip()}" aria-expanded="false" aria-controls="hz-liste">Hizmetlerimiz{ik("asagi")}</button><ul id="hz-liste">{hz}</ul></div>{a("filo.html","Filomuz")}{a("iletisim.html","İletişim")}</nav>
 <a class="dugme kucuk" href="iletisim.html#teklif">Teklif al</a><button class="ac" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü">{ik("menu")}</button></div></header>"""
