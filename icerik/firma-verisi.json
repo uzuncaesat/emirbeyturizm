@@ -1,0 +1,33 @@
+{
+  "_not": "ornek:true olan her değer uydurmadır. Müşteri onaylayınca değeri düzeltip ornek:false yapın. ornek:true kalan değerle site yayına alınmaz.",
+  "firma": {
+    "ad": { "deger": "Emirbey Turizm", "ornek": false },
+    "telefon": { "deger": "0532 364 24 41", "ornek": false },
+    "kurulus": { "deger": 2009, "ornek": true },
+    "sehir": { "deger": "İstanbul", "ornek": true },
+    "adres": { "deger": "Örnek Mah. Servis Cad. No: 1, İstanbul", "ornek": true },
+    "eposta": { "deger": "info@ornek.com", "ornek": true },
+    "calismaSaatleri": { "deger": "Pazartesi-Cumartesi 08.00-18.00", "ornek": true }
+  },
+  "rakamlar": [
+    { "etiket": "Araçlık filo", "deger": 85, "ornek": true },
+    { "etiket": "Günlük yolcu", "deger": 3200, "ornek": true },
+    { "etiket": "Kurumsal müşteri", "deger": 40, "ornek": true },
+    { "etiket": "Yıllık deneyim", "deger": 17, "ornek": true }
+  ],
+  "filo": [
+    { "tip": "Minibüs", "model": "Mercedes-Benz Sprinter", "koltuk": "16+1", "adet": 50, "gorsel": "minibus", "ornek": true },
+    { "tip": "Midibüs", "model": "Temsa Prestij", "koltuk": "27+1", "adet": 25, "gorsel": "midibus", "ornek": true },
+    { "tip": "Otobüs", "model": "Mercedes-Benz Travego", "koltuk": "46+1", "adet": 10, "gorsel": "otobus", "ornek": true }
+  ],
+  "bizKimiz": {
+    "ornek": true,
+    "baslik": "Her sabah aynı saatte, aynı özenle",
+    "metin": [
+      "Emirbey Turizm, 2009'dan bu yana personel ve okul servisi, kongre ulaşımı, turlar, VIP transfer ve filo kiralama alanlarında hizmet veriyor.",
+      "Minibüs, midibüs ve otobüslerden oluşan 85 araçlık filomuzla günde yaklaşık 3.200 yolcu taşıyoruz. Güzergâhı, vardiyayı ve araç tipini her kurumun ihtiyacına göre planlıyoruz.",
+      "Yolcularımızın bizden beklediği şey basit: zamanında gelen, temiz ve güvenli bir araç. İşimizi bunun üzerine kurduk."
+    ]
+  },
+  "hizmetler": ["Personel taşımacılığı", "Okul taşımacılığı", "Kongre ve seminer taşımacılığı", "Doğa ve kültür turları", "VIP transfer", "Filo kiralama"]
+}

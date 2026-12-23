@@ -1,0 +1,7 @@
+.impeccable/
+gorseller/
+*.docx
+__pycache__/
+.vercel
+.env*
+.claude/settings.local.json

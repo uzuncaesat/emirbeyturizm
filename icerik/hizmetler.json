@@ -1,0 +1,212 @@
+[
+ {
+  "id": "personel",
+  "slug": "personel-tasimaciligi",
+  "ad": "Personel taşımacılığı",
+  "kisa": "Personel servisi",
+  "gorsel": "personel",
+  "arac_tip": "Minibüs, midibüs veya otobüs",
+  "ozet": "Çalışanlarınızı evlerine yakın duraklardan alıp iş yerine götüren düzenli servis.",
+  "baslik": "Servis, mesainin ilk dakikasıdır.",
+  "metin": [
+   "Personelin güne nasıl başladığını servis belirler. Bu yüzden önce adres listenize ve vardiya saatlerinize bakar, güzergâhı ona göre çizeriz.",
+   "Tek vardiyalı bir ofis için bir minibüs yeterli olabilir. Üç vardiyalı bir fabrikada ise minibüs, midibüs ve otobüsü birlikte planlarız."
+  ],
+  "liste": [
+   [
+    "Vardiya saatleri",
+    "Giriş ve çıkış saatlerinizi, varsa hafta sonu çalışmanızı yazın."
+   ],
+   [
+    "Çalışan adresleri",
+    "Semt listesi yeterli. Durakları birlikte belirleriz."
+   ],
+   [
+    "Kişi sayısı",
+    "Her vardiyada kaç kişinin servise bineceğini yazın."
+   ]
+  ],
+  "alan": [
+   "Çalışanların semtleri",
+   "Örn. Kartal, Pendik",
+   "İş yeri",
+   "Örn. Tuzla OSB"
+  ],
+  "ikon": "ekip"
+ },
+ {
+  "id": "okul",
+  "slug": "okul-tasimaciligi",
+  "ad": "Okul taşımacılığı",
+  "kisa": "Okul servisi",
+  "gorsel": "okul",
+  "arac_tip": "Minibüs veya midibüs",
+  "ozet": "Öğrencileri okul dönemi boyunca evden okula, okuldan eve taşıyan servis.",
+  "baslik": "Veli kapıda bekler, servis saatinde gelir.",
+  "metin": [
+   "Okul servisinde en önemli şey alışkanlıktır: aynı saat, aynı durak. Güzergâhı okul açılmadan önce adreslere göre hazırlarız.",
+   "Teklifi okul yönetimi olarak da veli olarak da isteyebilirsiniz. Okulun adını ve semtinizi yazmanız başlamak için yeterli."
+  ],
+  "liste": [
+   [
+    "Okulun adı ve yeri",
+    "Birden fazla kampüs varsa hepsini yazın."
+   ],
+   [
+    "Öğrenci sayısı",
+    "Kesin değilse yaklaşık bir sayı verin."
+   ],
+   [
+    "Giriş ve çıkış saatleri",
+    "Etüt veya kulüp günleri varsa ekleyin."
+   ]
+  ],
+  "alan": [
+   "Öğrencilerin semti",
+   "Örn. Ataşehir",
+   "Okul",
+   "Okulun adı"
+  ],
+  "ikon": "okul"
+ },
+ {
+  "id": "kongre",
+  "slug": "kongre-seminer-tasimaciligi",
+  "ad": "Kongre ve seminer taşımacılığı",
+  "kisa": "Kongre ve seminer",
+  "gorsel": "kongre",
+  "arac_tip": "Midibüs veya otobüs",
+  "ozet": "Katılımcıları havalimanı, otel ve etkinlik salonu arasında taşıyan araçlar.",
+  "baslik": "Program saatinde başlasın.",
+  "metin": [
+   "Kongre günü herkes aynı saatte aynı kapıda olmak ister. Oturum saatlerini, otelleri ve katılımcı sayısını alır, araçları buna göre sıraya koyarız.",
+   "Havalimanı karşılaması, otel ile salon arası ring ve gala yemeği dönüşü aynı planın içinde yer alabilir."
+  ],
+  "liste": [
+   [
+    "Etkinlik tarihi ve saatleri",
+    "Program taslağı da olur."
+   ],
+   [
+    "Oteller ve salon",
+    "Katılımcıların kaldığı yerleri yazın."
+   ],
+   [
+    "Katılımcı sayısı",
+    "Karşılama gerekiyorsa uçuş saatlerini de ekleyin."
+   ]
+  ],
+  "alan": [
+   "Alınış yeri",
+   "Otel veya havalimanı",
+   "Etkinlik yeri",
+   "Salonun adı"
+  ],
+  "ikon": "kursu"
+ },
+ {
+  "id": "tur",
+  "slug": "doga-kultur-turlari",
+  "ad": "Doğa ve kültür turları",
+  "kisa": "Doğa ve kültür turu",
+  "gorsel": "tur",
+  "arac_tip": "Minibüs, midibüs veya otobüs",
+  "ozet": "Okul, dernek, şirket ve arkadaş grupları için günübirlik ya da konaklamalı tur ulaşımı.",
+  "baslik": "Rotayı siz seçin, yolu biz üstlenelim.",
+  "metin": [
+   "Bir günlük doğa yürüyüşü de olur, birkaç günlük kültür turu da. Grubunuzun büyüklüğüne ve gideceğiniz yola uygun aracı seçeriz.",
+   "Rotanız henüz kesin değilse de yazın. Mola yerlerini ve yola çıkış saatini birlikte planlarız."
+  ],
+  "liste": [
+   [
+    "Gidilecek yer",
+    "Birkaç durak varsa sırasıyla yazın."
+   ],
+   [
+    "Tarih ve süre",
+    "Günübirlik mi, konaklamalı mı?"
+   ],
+   [
+    "Grup büyüklüğü",
+    "Bagaj veya ekipman varsa belirtin."
+   ]
+  ],
+  "alan": [
+   "Kalkış yeri",
+   "Örn. Kadıköy",
+   "Gidilecek yer",
+   "Örn. Kapadokya"
+  ],
+  "ikon": "dag"
+ },
+ {
+  "id": "vip",
+  "slug": "vip-transfer",
+  "ad": "VIP transfer",
+  "kisa": "VIP transfer",
+  "gorsel": "vip",
+  "arac_tip": "Minibüs",
+  "ozet": "Havalimanı, otel ve toplantı adresleri arasında size ayrılmış şoförlü araç.",
+  "baslik": "Uçaktan inin, gerisini düşünmeyin.",
+  "metin": [
+   "Misafirinizi havalimanında karşılamak ya da ekibinizi toplantıya götürmek için size özel bir araç planlarız.",
+   "Uçuş numaranızı ya da toplantı saatinizi yazın, alınış saatini birlikte netleştirelim."
+  ],
+  "liste": [
+   [
+    "Alınış ve varış adresi",
+    "Havalimanı ise terminali de yazın."
+   ],
+   [
+    "Tarih ve saat",
+    "Uçuş numarası varsa ekleyin."
+   ],
+   [
+    "Yolcu ve bagaj",
+    "Araçta kaç kişi ve kaç bavul olacak?"
+   ]
+  ],
+  "alan": [
+   "Alınış yeri",
+   "Örn. İstanbul Havalimanı",
+   "Varış yeri",
+   "Otel veya adres"
+  ],
+  "ikon": "ucak"
+ },
+ {
+  "id": "kiralama",
+  "slug": "filo-kiralama",
+  "ad": "Filo kiralama",
+  "kisa": "Filo kiralama",
+  "gorsel": "kiralama",
+  "arac_tip": "Minibüs, midibüs veya otobüs",
+  "ozet": "İşletmeniz için kısa ya da uzun süreli minibüs, midibüs ve otobüs kiralama.",
+  "baslik": "İhtiyacınız kadar araç, ihtiyacınız kadar süre.",
+  "metin": [
+   "Sezonluk yoğunluk, yeni bir şantiye ya da uzun süreli bir proje için araç satın almanız gerekmez. İhtiyacınız olan aracı, ihtiyacınız olan süre için kiralarsınız.",
+   "Kaç araç gerektiğinden emin değilseniz taşıyacağınız kişi sayısını yazın, uygun dağılımı biz önerelim."
+  ],
+  "liste": [
+   [
+    "Araç tipi ve adedi",
+    "Emin değilseniz kişi sayısını yazın."
+   ],
+   [
+    "Kiralama süresi",
+    "Başlangıç tarihi ve yaklaşık süre."
+   ],
+   [
+    "Kullanım yeri",
+    "Araçların çalışacağı il veya bölge."
+   ]
+  ],
+  "alan": [
+   "Kullanım yeri",
+   "Örn. Gebze",
+   "Süre",
+   "Örn. 6 ay"
+  ],
+  "ikon": "anahtar"
+ }
+]
