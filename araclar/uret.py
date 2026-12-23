@@ -80,7 +80,7 @@ def sayfa(ad,baslik,acik,govde):
 <link rel="stylesheet" href="assets/stil.css"><script type="application/ld+json">{ld}</script></head>
 <body>{ust(ad)}<main id="icerik">{govde}</main>{alt()}<script src="assets/site.js" defer></script></body></html>""")
 filo=V['filo'];r=V['rakamlar'];b=V['bizKimiz']
-rakam='<dl class="rakam">'+''.join(f'<div><dd>{sayi(x["deger"])}</dd><dt>{x["etiket"]}</dt></div>' for x in r)+'</dl>'
+rakam='<dl class="rakam">'+''.join(f'<div><dd>{sayi(x["deger"])}{x.get("ek","")}</dd><dt>{x["etiket"]}</dt></div>' for x in r)+'</dl>'
 K={'minibus':('okul','Küçük ekipler, okul güzergâhları ve transferler için pratik çözüm.',['Personel ve okul servisi','VIP ve havalimanı transferi','Küçük tur grupları']),
 'midibus':('midibus','Bir minibüse sığmayan, otobüsü doldurmayan gruplar için dengeli seçenek.',['Orta ölçekli vardiyalar','Kongre ve seminer grupları','Günübirlik turlar']),
 'otobus':('otobus','Kalabalık vardiyalar, kongreler ve uzun yol turları için yüksek kapasite.',['Kalabalık vardiyalar','Kongre ve toplu etkinlikler','Şehirlerarası turlar'])}

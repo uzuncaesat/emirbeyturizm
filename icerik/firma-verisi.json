@@ -42,6 +42,7 @@
     {
       "etiket": "Araçlık filo",
       "deger": 20,
+      "ek": "+",
       "ornek": false
     },
     {
@@ -91,7 +92,7 @@
     "baslik": "1993’ten bu yana yoldayız",
     "metin": [
       "Emirbey Turizm, 1993’ten bu yana personel ve okul servisi, kongre ulaşımı, turlar, VIP transfer ve filo kiralama alanlarında hizmet veriyor.",
-      "İzmit’teki merkezimizden Kocaeli, İstanbul ve Sakarya’ya hizmet veriyoruz. Minibüs, midibüs ve otobüslerden oluşan 20 araçlık filomuzla günde yaklaşık 500 yolcu taşıyoruz.",
+      "İzmit’teki merkezimizden Kocaeli, İstanbul ve Sakarya’ya hizmet veriyoruz. Minibüs, midibüs ve otobüslerden oluşan 20+ araçlık filomuzla günde yaklaşık 500 yolcu taşıyoruz.",
       "Güzergâhı, saati ve araç tipini her kurumun ihtiyacına göre planlıyoruz. Yolcularımızın beklentisi basit: zamanında gelen, temiz ve güvenli bir araç."
     ]
   },
