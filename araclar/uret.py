@@ -2,7 +2,7 @@
                    python araclar/uret.py --yayin  -> yayın; onaysız (ornek:true) veri kalmışsa durur"""
 import json,sys,html,os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
-V=json.load(open('icerik/firma-verisi.json',encoding='utf-8'));H=json.load(open('icerik/hizmetler.json',encoding='utf-8'))
+V=json.load(open('icerik/firma-verisi.json',encoding='utf-8'));H=json.load(open('icerik/hizmetler.json',encoding='utf-8'));B=json.load(open('icerik/basvurular.json',encoding='utf-8'))
 YAYIN='--yayin' in sys.argv;F=V['firma']
 def ornekler(o,yol=''):
     if isinstance(o,dict):
@@ -43,32 +43,45 @@ def form(sec=''):
     o='<option value="">Hizmet seçin</option>'+''.join(f'<option value="{x["id"]}"{" selected" if x["id"]==sec else ""}>{x["ad"]}</option>' for x in H)
     return f"""<form class="teklif" id="teklif" action="{WA}" method="get" target="_blank" novalidate aria-label="Teklif formu">
 <h2>Teklif isteyin</h2>
-<div class="alan genis"><label for="hizmet">Hizmet</label><select id="hizmet" name="hizmet" aria-describedby="hata">{o}</select><p id="hata" role="alert"></p></div>
+<div class="alan genis"><label for="hizmet">Hizmet</label><select id="hizmet" name="hizmet" aria-describedby="hata">{o}</select><p class="hata" id="hata" role="alert"></p></div>
 <div class="alan"><label for="nereden">{a[0]}</label><input id="nereden" name="nereden" autocomplete="off" placeholder="{a[1]}"></div>
 <div class="alan"><label for="nereye">{a[2]}</label><input id="nereye" name="nereye" autocomplete="off" placeholder="{a[3]}"></div>
 <div class="alan"><label for="kisi">Kişi sayısı</label><input id="kisi" name="kisi" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="Yaklaşık"></div>
 <div class="alan"><label for="tarih">Tarih</label><input id="tarih" name="tarih" autocomplete="off" placeholder="Gün ya da başlangıç"></div>
 <button class="dugme" type="submit">WhatsApp’tan teklif al {ik("ok")}</button><p class="dip">Mesajınız WhatsApp’ta hazır açılır, göndermeden önce düzenleyebilirsiniz.</p></form>"""
+def basvuru(b):
+    def alan(n,ad,tur,zor,oto='off'):
+        ek=f'id="{n}" name="{n}" aria-describedby="h-{n}"'+(' required' if zor else '')
+        if isinstance(tur,list):g=f'<select {ek}><option value="">Seçin</option>'+''.join(f'<option>{x}</option>' for x in tur)+'</select>'
+        elif tur=='uzun':g=f'<textarea {ek} rows="4" maxlength="800"></textarea>'
+        else:g=f'<input {ek} '+{'metin':f'autocomplete="{oto}" maxlength="80"','tel':'type="tel" autocomplete="tel" maxlength="20" placeholder="05xx xxx xx xx"','sayi':'inputmode="numeric" autocomplete="off" maxlength="4"'}[tur]+'>'
+        return f'<div class="alan{" genis" if tur=="uzun" else ""}"><label for="{n}">{ad}{"" if zor else " <span>(isteğe bağlı)</span>"}</label>{g}<p class="hata" id="h-{n}" role="alert"></p></div>'
+    return f"""<form class="teklif basvuru" action="{WA}" method="get" target="_blank" novalidate data-mesaj="{e(b["mesaj"])}" aria-labelledby="form-baslik">
+<h2 id="form-baslik">Bilgileriniz</h2>{''.join(alan(*a) for a in b["alan"])}
+<button class="dugme" type="submit">WhatsApp’tan gönder {ik("ok")}</button><p class="dip">Başvurunuz WhatsApp’ta hazır mesaj olarak açılır. Site bilgilerinizi kaydetmez, göndermeden önce düzenleyebilirsiniz.</p></form>"""
 def ust(ak):
+    tf=''.join(f'<li><a href="{b["slug"]}.html"{" aria-current=page" if b["slug"]+".html"==ak else ""}>{ik(b["ikon"])}{b["ad"]}</a></li>' for b in B)
+    ts='secili' if any(b['slug']+'.html'==ak for b in B) else ''
     hz=''.join(f'<li><a href="{h["slug"]}.html"{" aria-current=page" if h["slug"]+".html"==ak else ""}>{ik(h["ikon"])}{h["ad"]}</a></li>' for h in H)
     a=lambda s,t:f'<a href="{s}"{" aria-current=page" if s==ak else ""}>{t}</a>'
     hs=' secili' if any(h['slug']+'.html'==ak for h in H) else ''
     return f"""<a class="atla" href="#icerik">İçeriğe geç</a>
 <header class="ust"><div class="kap"><a class="marka" href="index.html" aria-label="Emirbey Turizm ana sayfa"><img src="assets/img/logo.webp" width="640" height="153" alt="Emirbey Turizm"></a>
-<nav id="menu" aria-label="Ana menü">{a("index.html","Ana Sayfa")}{a("hakkimizda.html","Kurumsal")}<div class="hz"><button type="button" class="{hs.strip()}" aria-expanded="false" aria-controls="hz-liste">Hizmetlerimiz{ik("asagi")}</button><ul id="hz-liste">{hz}</ul></div>{a("filo.html","Filomuz")}{a("iletisim.html","İletişim")}</nav>
+<nav id="menu" aria-label="Ana menü">{a("index.html","Ana Sayfa")}{a("hakkimizda.html","Kurumsal")}<div class="hz"><button type="button" class="{hs.strip()}" aria-expanded="false" aria-controls="hz-liste">Hizmetlerimiz{ik("asagi")}</button><ul id="hz-liste">{hz}</ul></div>{a("filo.html","Filomuz")}<div class="hz"><button type="button" class="{ts}" aria-expanded="false" aria-controls="tf-liste">Talep Formu{ik("asagi")}</button><ul id="tf-liste">{tf}</ul></div>{a("iletisim.html","İletişim")}</nav>
 <a class="dugme kucuk" href="iletisim.html#teklif">Teklif al</a><button class="ac" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü">{ik("menu")}</button></div></header>"""
 def alt():
+    tf=''.join(f'<li><a href="{b["slug"]}.html">{b["kisa"]}</a></li>' for b in B)
     hz=''.join(f'<li><a href="{h["slug"]}.html">{h["ad"]}</a></li>' for h in H)
     return f"""<footer class="alt"><div class="kap"><div class="alt-ic"><div><img src="assets/img/logo.webp" width="640" height="153" alt="Emirbey Turizm" loading="lazy"><p>{ADRES}</p><p><b>Telefon:</b> <a href="{TELH}">{TEL}</a><br><b>E-posta:</b> {POSTA}</p></div>
-<div><h2>Kurumsal</h2><ul><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="filo.html">Filomuz</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div><div><h2>Hizmetlerimiz</h2><ul>{hz}</ul></div></div>
+<div><h2>Kurumsal</h2><ul><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="filo.html">Filomuz</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div><div><h2>Hizmetlerimiz</h2><ul>{hz}</ul></div><div><h2>Talep Formu</h2><ul>{tf}</ul></div></div>
 <p class="son">© 2026 {d("unvan")}. Tüm hakları saklıdır. Araç görselleri temsilîdir.</p></div></footer>
 <a class="wa" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp’tan yazın">{ik("mesaj")}</a>
 {"" if YAYIN else '<p class="taslak">Taslak: onay bekleyen bilgiler var</p>'}"""
 def cta(sec=''):
     return f"""<section class="bolum"><div class="kap"><div class="cta"><div><h2>Taşımacılık ihtiyacınızı birlikte planlayalım</h2><p>Formu doldurun ya da doğrudan arayın. Güzergâhınıza ve kişi sayınıza uygun teklifi hazırlayalım.</p>
 <ul><li>{ik("tel")}<span>Telefon<a href="{TELH}">{TEL}</a></span></li><li>{ik("posta")}<span>E-posta{POSTA}</span></li><li>{ik("saat")}<span>Çalışma saatleri<b>{d("calismaSaatleri")}</b></span></li></ul></div>{form(sec)}</div></div></section>"""
-def bant(baslik,yazi,gorsel,yol=''):
-    return f"""<section class="bant">{foto(gorsel,"Emirbey Turizm logolu araçlar","(max-width:900px) 100vw, 64vw",lazy=False)}<div class="kap"><nav aria-label="Sayfa yolu"><a href="index.html">Ana Sayfa</a>{yol} <span aria-hidden="true">/</span> <span aria-current="page">{baslik}</span></nav><h1>{baslik}</h1><p>{yazi}</p></div></section>"""
+def bant(baslik,yazi,gorsel,yol='',ek=''):
+    return f"""<section class="bant">{foto(gorsel,"Emirbey Turizm logolu araçlar","(max-width:900px) 100vw, 64vw",lazy=False)}<div class="kap"><nav aria-label="Sayfa yolu"><a href="index.html">Ana Sayfa</a>{yol} <span aria-hidden="true">/</span> <span aria-current="page">{baslik}</span></nav><h1>{baslik}</h1><p{" class=slogan" if ek else ""}>{yazi}</p>{f"<p class=ek>{ek}</p>" if ek else ""}</div></section>"""
 def sayfa(ad,baslik,acik,govde):
     ld=json.dumps({"@context":"https://schema.org","@type":"LocalBusiness","name":"Emirbey Turizm","legalName":F["unvan"]["deger"],"foundingDate":"1993","telephone":"+905323642441","email":F["eposta"]["deger"],"address":{"@type":"PostalAddress","streetAddress":"Ömerağa Mah. Fethiye Cad. Öztalay İşhanı No: 40 K: 1/168","addressLocality":"İzmit","addressRegion":"Kocaeli","addressCountry":"TR"},"areaServed":["Kocaeli","İstanbul","Sakarya"],"openingHours":"Mo-Fr 09:00-17:00"},ensure_ascii=False)
     open(f'site/{ad}','w',encoding='utf-8',newline='\n').write(f"""<!doctype html>
@@ -114,14 +127,19 @@ sayfa('filo.html','Filomuz: minibüs, midibüs ve otobüs | Emirbey Turizm','Emi
 <section class="bolum gri"><div class="kap"><div class="secici" data-kap="{e(kap)}"><div><h2>Size hangi araç uygun?</h2><label for="kac">Yolcu sayısını seçin</label><input type="range" id="kac" min="1" max="120" value="16"></div><div class="sonuc"><output for="kac">16</output><span>yolcu</span><p aria-live="polite"><a href="#minibus">1 minibüs yeterli</a></p></div></div></div></section>
 <section class="bolum"><div class="kap filolar">{''.join(f'''<article class="filo" id="{x["gorsel"]}"><div class="pano-gorsel">{arac(K[x["gorsel"]][0],"Emirbey Turizm logolu beyaz "+x["tip"].lower(),"(max-width:900px) 88vw, 640px")}</div><div><h2>{x["tip"]}</h2><p>{K[x["gorsel"]][1]}</p><dl><div><dt>Koltuk</dt><dd>{x["koltuk"]}</dd></div><div><dt>Filodaki adet</dt><dd>{x["adet"]}</dd></div></dl>{liste(K[x["gorsel"]][2])}</div></article>''' for x in filo)}<p class="orta">Binek araç ve çift kabin kamyonet için <a href="filo-kiralama.html">filo kiralama</a> sayfamıza bakın.</p></div></section>{cta()}""")
 # --- Hakkımızda
-sayfa('hakkimizda.html','Hakkımızda | Emirbey Turizm','Emirbey Turizm personel, okul, kongre, tur ve VIP ulaşımında minibüs, midibüs ve otobüsle hizmet verir.',bant('Hakkımızda','Personel, okul, kongre, tur ve VIP ulaşımında kurumsal hizmet.','ana-filo')+f"""
+sayfa('hakkimizda.html','Hakkımızda | Emirbey Turizm',b['giris'],bant('Hakkımızda',b['slogan'],'ana-filo',ek=b['giris'])+f"""
 <section class="bolum"><div class="kap ikili"><div class="metin"><h2>{b["baslik"]}</h2>{''.join(f"<p>{p}</p>" for p in b["metin"])}</div><div class="kolaj">{foto("studyo-kirmizi","Emirbey Turizm logolu beyaz Travego otobüs","(max-width:900px) 90vw, 600px")}{foto("personel","Personel servisi aracı","300px")}{foto("okul","Okul servisi aracı","300px")}</div></div></section>
 <section class="bolum lacivert"><div class="kap">{rakam}</div></section>
 <section class="bolum gri"><div class="kap"><div class="orta"><h2>Hizmetlerimiz</h2></div><div class="kartlar">{''.join(map(kart,H))}</div></div></section>{cta()}""")
 # --- İletişim
 sayfa('iletisim.html','İletişim ve teklif | Emirbey Turizm','Emirbey Turizm’den teklif alın: 0532 364 24 41. Formu doldurun, mesajınız WhatsApp’ta hazır açılsın.',bant('İletişim','Teklif, bilgi ve talepleriniz için bize ulaşın.','ana-filo')+f"""
 <section class="bolum gri"><div class="kap ilet"><ul class="bilgi">{''.join(f'<li><span class="kutu">{ik(i)}</span><div><h2>{t}</h2><p>{v}</p></div></li>' for i,t,v in (("tel","Telefon ve WhatsApp",f'<a href="{TELH}">{TEL}</a>'),("posta","E-posta",POSTA),("pin","Adres",ADRES),("saat","Çalışma saatleri",d("calismaSaatleri")+"<br>Cumartesi ve pazar kapalı"),("rota","Hizmet bölgesi",d("bolge"))))}</ul>{form()}</div></section>""")
-print('tamam:',len(H)+4,'sayfa','(yayın)' if YAYIN else '(taslak)')
+# --- Başvuru formları
+for b_ in B:
+    yan=''.join(f'<li><a href="{x["slug"]}.html"{" aria-current=page" if x is b_ else ""}>{ik(x["ikon"])}{x["ad"]}</a></li>' for x in B)
+    sayfa(b_['slug']+'.html',f'{b_["ad"]} | Emirbey Turizm',b_['ozet'],bant(b_['ad'],b_['ozet'],b_['gorsel'])+f"""
+<section class="bolum gri"><div class="kap icerikli">{basvuru(b_)}<aside><nav class="yan-menu" aria-label="Talep formları"><h2>Talep formları</h2><ul>{yan}</ul></nav><div class="yan-tel"><h2>Taşıma teklifi mi istiyorsunuz?</h2><p>Teklif formunu doldurun ya da arayın.</p><a href="{TELH}">{ik("tel")}{TEL}</a><a class="dugme beyaz" href="iletisim.html#teklif">Teklif formu</a></div></aside></div></section>""")
+print('tamam:',len(H)+len(B)+4,'sayfa','(yayın)' if YAYIN else '(taslak)')
 
 # --- Dosya içeriği değişince adresi de değişsin (?v=), tarayıcı eski görseli göstermesin
 import re,glob,hashlib,functools

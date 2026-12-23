@@ -1,15 +1,16 @@
 (() => {
   const $ = (s, k = document) => k.querySelector(s), kok = document.documentElement;
   // menü
-  const hz = $('.hz'), hzB = $('.hz button'), ac = $('.ac');
-  const hzAyar = a => { hz.classList.toggle('acik', a); hzB.setAttribute('aria-expanded', a); };
+  const hzler = [...document.querySelectorAll('.hz')], ac = $('.ac');
+  const hzAyar = (hz, a) => { hz.classList.toggle('acik', a); $('button', hz).setAttribute('aria-expanded', a); };
   const menu = a => { kok.classList.toggle('menulu', a); ac.setAttribute('aria-expanded', a); };
-  hzB.onclick = () => hzAyar(!hz.classList.contains('acik'));
+  hzler.forEach(hz => { $('button', hz).onclick = () => { const a = !hz.classList.contains('acik'); hzler.forEach(x => hzAyar(x, x === hz && a)); }; });
   ac.onclick = () => menu(!kok.classList.contains('menulu'));
-  document.addEventListener('click', e => { if (!hz.contains(e.target)) hzAyar(false); if (!$('.ust').contains(e.target)) menu(false); });
+  document.addEventListener('click', e => { hzler.forEach(hz => { if (!hz.contains(e.target)) hzAyar(hz, false); }); if (!$('.ust').contains(e.target)) menu(false); });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (hz.classList.contains('acik')) { hzAyar(false); hzB.focus(); } else if (kok.classList.contains('menulu')) { menu(false); ac.focus(); }
+    const hz = hzler.find(x => x.classList.contains('acik'));
+    if (hz) { hzAyar(hz, false); $('button', hz).focus(); } else if (kok.classList.contains('menulu')) { menu(false); ac.focus(); }
   });
   // filo sekmeleri
   const sek = [...document.querySelectorAll('[role=tab]')];
@@ -19,7 +20,7 @@
     t.onkeydown = e => { const y = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (y) { const h = sek[(i + y + sek.length) % sek.length]; secSek(h); h.focus(); } };
   });
   // teklif formu -> WhatsApp
-  const form = $('.teklif');
+  const form = $('#teklif');
   if (form) {
     const sec = $('#hizmet'), hata = $('#hata');
     sec.onchange = () => { hata.textContent = ''; sec.removeAttribute('aria-invalid'); };
@@ -29,6 +30,27 @@
       const satir = ['Merhaba, teklif almak istiyorum.', 'Hizmet: ' + sec.selectedOptions[0].text];
       for (const n of ['nereden', 'nereye', 'kisi', 'tarih']) { const g = $('#' + n); if (g.value.trim()) satir.push($(`label[for=${n}]`).textContent + ': ' + g.value.trim()); }
       window.open(form.action + '?text=' + encodeURIComponent(satir.join('\n')), '_blank', 'noopener');
+    });
+  }
+  // başvuru formları -> WhatsApp
+  const bf = $('.basvuru');
+  if (bf) {
+    const alanlar = [...bf.querySelectorAll('input,select,textarea')], hataYaz = (g, m) => { $('#h-' + g.id).textContent = m; m ? g.setAttribute('aria-invalid', 'true') : g.removeAttribute('aria-invalid'); };
+    const etiket = g => $(`label[for=${g.id}]`).firstChild.textContent.trim();
+    const sorun = g => {
+      const d = g.value.trim();
+      if (g.required && !d) return g.tagName === 'SELECT' ? 'Lütfen seçim yapın.' : 'Lütfen bu alanı doldurun.';
+      if (g.type === 'tel' && d.replace(/\D/g, '').length < 10) return 'Numarayı başında 0 ile eksiksiz yazın.';
+      return '';
+    };
+    alanlar.forEach(g => g.addEventListener('input', () => hataYaz(g, '')));
+    bf.addEventListener('submit', e => {
+      e.preventDefault();
+      alanlar.forEach(g => hataYaz(g, sorun(g)));
+      const ilk = alanlar.find(sorun);
+      if (ilk) { ilk.focus(); return; }
+      const satir = [bf.dataset.mesaj, ...alanlar.filter(g => g.value.trim()).map(g => etiket(g) + ': ' + g.value.trim())];
+      window.open(bf.action + '?text=' + encodeURIComponent(satir.join('\n')), '_blank', 'noopener');
     });
   }
   // kişi sayısına göre araç

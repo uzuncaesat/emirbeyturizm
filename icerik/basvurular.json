@@ -1,0 +1,14 @@
+[
+ {"slug":"surucu-basvuru","ad":"Sürücü başvuru formu","kisa":"Sürücü başvurusu","ikon":"ekip","gorsel":"personel",
+  "ozet":"Servis ve transfer sürücüsü olarak çalışmak için bilgilerinizi iletin.","mesaj":"Merhaba, sürücü başvurusu yapmak istiyorum.",
+  "alan":[["ad","Ad soyad","metin",1,"name"],["telefon","Telefon","tel",1],["ilce","Yaşadığınız ilçe","metin",1],["ehliyet","Ehliyet sınıfı",["B","D1","D","Diğer"],1],["src","SRC belgesi",["Var","Yok"],0],["deneyim","Kaç yıldır sürücüsünüz","sayi",0],["not","Eklemek istedikleriniz","uzun",0]]},
+ {"slug":"arac-basvuru","ad":"Araç başvuru formu","kisa":"Araç başvurusu","ikon":"otobus","gorsel":"ana-filo",
+  "ozet":"Aracınızla birlikte çalışmak için araç bilgilerinizi iletin.","mesaj":"Merhaba, aracım için başvuru yapmak istiyorum.",
+  "alan":[["ad","Ad soyad","metin",1,"name"],["telefon","Telefon","tel",1],["tip","Araç tipi",["Minibüs","Midibüs","Otobüs","Binek araç","Diğer"],1],["marka","Marka ve model","metin",1],["yil","Model yılı","sayi",1],["koltuk","Koltuk sayısı","sayi",0],["plaka","Plaka","metin",0],["ilce","Bulunduğu ilçe","metin",1],["not","Eklemek istedikleriniz","uzun",0]]},
+ {"slug":"hostes-basvuru","ad":"Hostes başvuru formu","kisa":"Hostes başvurusu","ikon":"okul","gorsel":"okul",
+  "ozet":"Servis ve turlarda hostes olarak çalışmak için bilgilerinizi iletin.","mesaj":"Merhaba, hostes başvurusu yapmak istiyorum.",
+  "alan":[["ad","Ad soyad","metin",1,"name"],["telefon","Telefon","tel",1],["ilce","Yaşadığınız ilçe","metin",1],["deneyim","Hosteslik deneyimi",["Var","Yok"],0],["not","Eklemek istedikleriniz","uzun",0]]},
+ {"slug":"genel-basvuru","ad":"Genel başvuru formu","kisa":"Genel başvuru","ikon":"mesaj","gorsel":"ana-filo",
+  "ozet":"İş başvurusu, öneri ve diğer talepleriniz için bize yazın.","mesaj":"Merhaba, bir başvurum var.",
+  "alan":[["ad","Ad soyad","metin",1,"name"],["telefon","Telefon","tel",1],["konu","Konu","metin",1],["not","Mesajınız","uzun",1]]}
+]
