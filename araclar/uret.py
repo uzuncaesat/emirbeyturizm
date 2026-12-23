@@ -123,3 +123,12 @@ sayfa('hakkimizda.html','Hakkımızda | Emirbey Turizm','Emirbey Turizm personel
 sayfa('iletisim.html','İletişim ve teklif | Emirbey Turizm','Emirbey Turizm’den teklif alın: 0532 364 24 41. Formu doldurun, mesajınız WhatsApp’ta hazır açılsın.',bant('İletişim','Teklif, bilgi ve talepleriniz için bize ulaşın.','ana-filo')+f"""
 <section class="bolum gri"><div class="kap ilet"><ul class="bilgi">{''.join(f'<li><span class="kutu">{ik(i)}</span><div><h2>{t}</h2><p>{v}</p></div></li>' for i,t,v in (("tel","Telefon ve WhatsApp",f'<a href="{TELH}">{TEL}</a>'),("posta","E-posta",POSTA),("pin","Adres",ADRES),("saat","Çalışma saatleri",d("calismaSaatleri")+"<br>Cumartesi ve pazar kapalı"),("rota","Hizmet bölgesi",d("bolge"))))}</ul>{form()}</div></section>""")
 print('tamam:',len(H)+4,'sayfa','(yayın)' if YAYIN else '(taslak)')
+
+# --- Dosya içeriği değişince adresi de değişsin (?v=), tarayıcı eski görseli göstermesin
+import re,glob,hashlib,functools
+@functools.lru_cache(None)
+def surum(yol):return hashlib.md5(open('site/'+yol,'rb').read()).hexdigest()[:8]
+for f in glob.glob('site/*.html'):
+    s=open(f,encoding='utf-8').read()
+    s=re.sub(r'(assets/(?:img/[\w-]+\.\w+|stil\.css|site\.js))(?!\?)',lambda m:f'{m[1]}?v={surum(m[1])}',s)
+    open(f,'w',encoding='utf-8',newline='\n').write(s)
