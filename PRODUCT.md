@@ -20,8 +20,9 @@ Emirbey Turizm carries people with its own minibuses, midibuses and coaches. The
 - Vehicles: minibüs, midibüs, otobüs. No cars, ever.
 - Primary action (confirmed): short quote form that opens WhatsApp with the message ready, to 0532 364 24 41.
 - Multi-page (confirmed): home, about, fleet, six service pages, contact.
-- UNCONFIRMED mock data (user will get real values from the client): founding year, city, address, e-mail, hours, vehicle/passenger/customer counts, seat counts. Source: icerik/firma-verisi.json, `ornek: true`. Must not go live unconfirmed.
-- Whether WhatsApp is active on the number: undecided.
+- Company facts confirmed by the client (icerik/firma-verisi.json): since 1993, İzmit / Kocaeli, serves Kocaeli, İstanbul and Sakarya, 20 vehicles (10/5/5), about 500 passengers a day, 5 corporate customers.
+- Eight testimonials were supplied without names; they stay unpublished until each has an owner (`sahibi`) and `yayinla: true`.
+- WhatsApp is active on the number (confirmed).
 
 ## Brand Commitments
 Name Emirbey Turizm; logo red #E30613-like and black. References set the craft bar: transay.com.tr, cityturizm.com. Every vehicle photo shows a large, correctly placed logo.

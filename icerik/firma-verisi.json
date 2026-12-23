@@ -1,33 +1,148 @@
 {
-  "_not": "ornek:true olan her değer uydurmadır. Müşteri onaylayınca değeri düzeltip ornek:false yapın. ornek:true kalan değerle site yayına alınmaz.",
+  "_not": "ornek:true olan her değer uydurmadır. Müşteri onaylayınca değeri düzeltip ornek:false yapın. ornek:true kalan değerle site yayına alınmaz. Yorumlar yalnızca sahibi (ad veya firma) yazılıp yayinla:true yapılınca yayın sürümünde görünür.",
   "firma": {
-    "ad": { "deger": "Emirbey Turizm", "ornek": false },
-    "telefon": { "deger": "0532 364 24 41", "ornek": false },
-    "kurulus": { "deger": 2009, "ornek": true },
-    "sehir": { "deger": "İstanbul", "ornek": true },
-    "adres": { "deger": "Örnek Mah. Servis Cad. No: 1, İstanbul", "ornek": true },
-    "eposta": { "deger": "info@ornek.com", "ornek": true },
-    "calismaSaatleri": { "deger": "Pazartesi-Cumartesi 08.00-18.00", "ornek": true }
+    "ad": {
+      "deger": "Emirbey Turizm",
+      "ornek": false
+    },
+    "telefon": {
+      "deger": "0532 364 24 41",
+      "ornek": false
+    },
+    "kurulus": {
+      "deger": 1993,
+      "ornek": false
+    },
+    "sehir": {
+      "deger": "Kocaeli",
+      "ornek": false
+    },
+    "adres": {
+      "deger": "Ömerağa Mah. Fethiye Cad. Öztalay İşhanı No: 40 K: 1/168, İzmit / Kocaeli",
+      "ornek": false
+    },
+    "eposta": {
+      "deger": "info@emirbeyturizm.com",
+      "ornek": false
+    },
+    "calismaSaatleri": {
+      "deger": "Pazartesi-Cuma 09.00-17.00",
+      "ornek": false
+    },
+    "unvan": {
+      "deger": "Emirbey Servis Taşımacılığı İnşaat Nakliyat Turizm Gıda Sanayi Ticaret Limited Şirketi",
+      "ornek": false
+    },
+    "bolge": {
+      "deger": "Kocaeli, İstanbul ve Sakarya",
+      "ornek": false
+    }
   },
   "rakamlar": [
-    { "etiket": "Araçlık filo", "deger": 85, "ornek": true },
-    { "etiket": "Günlük yolcu", "deger": 3200, "ornek": true },
-    { "etiket": "Kurumsal müşteri", "deger": 40, "ornek": true },
-    { "etiket": "Yıllık deneyim", "deger": 17, "ornek": true }
+    {
+      "etiket": "Araçlık filo",
+      "deger": 20,
+      "ornek": false
+    },
+    {
+      "etiket": "Günlük yolcu",
+      "deger": 500,
+      "ornek": false
+    },
+    {
+      "etiket": "Kurumsal müşteri",
+      "deger": 5,
+      "ornek": false
+    },
+    {
+      "etiket": "Yıllık deneyim",
+      "deger": 33,
+      "ornek": false
+    }
   ],
   "filo": [
-    { "tip": "Minibüs", "model": "Mercedes-Benz Sprinter", "koltuk": "16+1", "adet": 50, "gorsel": "minibus", "ornek": true },
-    { "tip": "Midibüs", "model": "Temsa Prestij", "koltuk": "27+1", "adet": 25, "gorsel": "midibus", "ornek": true },
-    { "tip": "Otobüs", "model": "Mercedes-Benz Travego", "koltuk": "46+1", "adet": 10, "gorsel": "otobus", "ornek": true }
+    {
+      "tip": "Minibüs",
+      "model": "Mercedes-Benz Sprinter",
+      "koltuk": "16+1",
+      "adet": 10,
+      "gorsel": "minibus",
+      "ornek": false
+    },
+    {
+      "tip": "Midibüs",
+      "model": "Temsa Prestij",
+      "koltuk": "27+1",
+      "adet": 5,
+      "gorsel": "midibus",
+      "ornek": false
+    },
+    {
+      "tip": "Otobüs",
+      "model": "Mercedes-Benz Travego",
+      "koltuk": "46+1",
+      "adet": 5,
+      "gorsel": "otobus",
+      "ornek": false
+    }
   ],
   "bizKimiz": {
-    "ornek": true,
-    "baslik": "Her sabah aynı saatte, aynı özenle",
+    "ornek": false,
+    "baslik": "1993’ten bu yana yoldayız",
     "metin": [
-      "Emirbey Turizm, 2009'dan bu yana personel ve okul servisi, kongre ulaşımı, turlar, VIP transfer ve filo kiralama alanlarında hizmet veriyor.",
-      "Minibüs, midibüs ve otobüslerden oluşan 85 araçlık filomuzla günde yaklaşık 3.200 yolcu taşıyoruz. Güzergâhı, vardiyayı ve araç tipini her kurumun ihtiyacına göre planlıyoruz.",
-      "Yolcularımızın bizden beklediği şey basit: zamanında gelen, temiz ve güvenli bir araç. İşimizi bunun üzerine kurduk."
+      "Emirbey Turizm, 1993’ten bu yana personel ve okul servisi, kongre ulaşımı, turlar, VIP transfer ve filo kiralama alanlarında hizmet veriyor.",
+      "İzmit’teki merkezimizden Kocaeli, İstanbul ve Sakarya’ya hizmet veriyoruz. Minibüs, midibüs ve otobüslerden oluşan 20 araçlık filomuzla günde yaklaşık 500 yolcu taşıyoruz.",
+      "Güzergâhı, saati ve araç tipini her kurumun ihtiyacına göre planlıyoruz. Yolcularımızın beklentisi basit: zamanında gelen, temiz ve güvenli bir araç."
     ]
   },
-  "hizmetler": ["Personel taşımacılığı", "Okul taşımacılığı", "Kongre ve seminer taşımacılığı", "Doğa ve kültür turları", "VIP transfer", "Filo kiralama"]
+  "hizmetler": [
+    "Personel taşımacılığı",
+    "Okul taşımacılığı",
+    "Kongre ve seminer taşımacılığı",
+    "Doğa ve kültür turları",
+    "VIP transfer",
+    "Filo kiralama"
+  ],
+  "yorumlar": [
+    {
+      "metin": "Emirbey Turizm ile çalışmaktan son derece memnunuz. Zamanında hizmet, güler yüzlü personel ve güvenli ulaşım konusunda gerçekten başarılı bir firma. Gönül rahatlığıyla tavsiye ederiz.",
+      "sahibi": "",
+      "yayinla": false
+    },
+    {
+      "metin": "Çalışanlarımızın ulaşımında Emirbey Turizm’i tercih ediyoruz. Araçların temizliği, şoförlerin ilgisi ve dakik hizmet anlayışıyla beklentilerimizi fazlasıyla karşılıyorlar.",
+      "sahibi": "",
+      "yayinla": false
+    },
+    {
+      "metin": "Çocuklarımızı okula emanet ederken en önemli beklentimiz güven. Emirbey Turizm bu konuda bize büyük bir güven veriyor. İlgi ve alakalarından dolayı teşekkür ederiz.",
+      "sahibi": "",
+      "yayinla": false
+    },
+    {
+      "metin": "Kaliteli hizmet anlayışı, profesyonel ekip ve çözüm odaklı yaklaşım. Ulaşım konusunda güvenilir bir firma arayanlara kesinlikle tavsiye ederiz.",
+      "sahibi": "",
+      "yayinla": false
+    },
+    {
+      "metin": "Uzun süredir hizmet alıyoruz. Her zaman dakik, düzenli ve güler yüzlü bir hizmet sunuyorlar. Müşteri memnuniyetini gerçekten önemseyen bir firma.",
+      "sahibi": "",
+      "yayinla": false
+    },
+    {
+      "metin": "Kurumsal çalışma anlayışları ve disiplinli hizmetleriyle fark yaratıyorlar. İhtiyaç duyduğumuz her konuda hızlı çözüm üretiyorlar. Başarılarının devamını dileriz.",
+      "sahibi": "",
+      "yayinla": false
+    },
+    {
+      "metin": "Araç konforu, temizlik, güvenlik ve personel kalitesiyle son derece memnun kaldığımız bir firma. Emirbey Turizm’e teşekkür ederiz.",
+      "sahibi": "",
+      "yayinla": false
+    },
+    {
+      "metin": "Sadece ulaşım hizmeti değil, aynı zamanda güven ve kalite sunuyorlar. İşlerini severek ve profesyonelce yaptıkları çok belli.",
+      "sahibi": "",
+      "yayinla": false
+    }
+  ]
 }
