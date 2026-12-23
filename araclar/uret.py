@@ -74,7 +74,7 @@ def alt():
     hz=''.join(f'<li><a href="{h["slug"]}.html">{h["ad"]}</a></li>' for h in H)
     return f"""<footer class="alt"><div class="kap"><div class="alt-ic"><div><img src="assets/img/logo.webp" width="640" height="153" alt="Emirbey Turizm" loading="lazy"><p>{ADRES}</p><p><b>Telefon:</b> <a href="{TELH}">{TEL}</a><br><b>E-posta:</b> {POSTA}</p></div>
 <div><h2>Kurumsal</h2><ul><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="filo.html">Filomuz</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div><div><h2>Hizmetlerimiz</h2><ul>{hz}</ul></div><div><h2>Talep Formu</h2><ul>{tf}</ul></div></div>
-<p class="son">© 2026 {d("unvan")}. Tüm hakları saklıdır. Araç görselleri temsilîdir.</p></div></footer>
+<p class="son">© 2026 {d("unvan")}. Tüm hakları saklıdır. Araç görselleri temsilîdir. Travego fotoğrafı: <a href="https://commons.wikimedia.org/wiki/File:Has_Turizm_Mercedes-Benz_Travego_16_SHD_Teslimat%C4%B1.jpg" target="_blank" rel="noopener">Omersakir</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener license">CC BY-SA 4.0</a>, düzenlenmiştir.</p></div></footer>
 <a class="wa" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp’tan yazın">{ik("mesaj")}</a>
 {"" if YAYIN else '<p class="taslak">Taslak: onay bekleyen bilgiler var</p>'}"""
 def cta(sec=''):
