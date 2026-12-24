@@ -18,7 +18,7 @@ d=lambda k:e(str(F[k]['deger']))
 HARITA='https://www.google.com/maps/search/?api=1&amp;query='+__import__('urllib.parse',fromlist=['quote']).quote('Emirbey Turizm '+F['adres']['deger'])
 POSTA=f'<a href="mailto:{d("eposta")}">{d("eposta")}</a>'
 ADRES=f'<a href="{HARITA}" target="_blank" rel="noopener">{d("adres")}</a>'
-SITE='https://emirbeyturizm.vercel.app/'  # alan adı bağlanınca yalnız burası değişir
+SITE='https://www.emirbeyturizm.com/'
 TEL='0532 364 24 41';TELH='tel:+905323642441';WA='https://wa.me/905323642441'
 I={'tel':'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
 'pin':'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
