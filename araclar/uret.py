@@ -83,7 +83,7 @@ def cta(sec=''):
 def bant(baslik,yazi,gorsel,yol='',ek=''):
     return f"""<section class="bant">{foto(gorsel,"Emirbey Turizm logolu araçlar","(max-width:900px) 100vw, 64vw",lazy=False)}<div class="kap"><nav aria-label="Sayfa yolu"><a href="index.html">Ana Sayfa</a>{yol} <span aria-hidden="true">/</span> <span aria-current="page">{baslik}</span></nav><h1>{baslik}</h1><p{" class=slogan" if ek else ""}>{yazi}</p>{f"<p class=ek>{ek}</p>" if ek else ""}</div></section>"""
 def sayfa(ad,baslik,acik,govde):
-    ld=json.dumps({"@context":"https://schema.org","@type":"LocalBusiness","name":"Emirbey Turizm","legalName":F["unvan"]["deger"],"foundingDate":"1993","telephone":"+905323642441","email":F["eposta"]["deger"],"address":{"@type":"PostalAddress","streetAddress":"Ömerağa Mah. Fethiye Cad. Öztalay İşhanı No: 40 K: 1/168","addressLocality":"İzmit","addressRegion":"Kocaeli","addressCountry":"TR"},"areaServed":["Kocaeli","İstanbul","Sakarya"],"openingHours":"Mo-Fr 09:00-17:00"},ensure_ascii=False)
+    ld=json.dumps({"@context":"https://schema.org","@type":"LocalBusiness","@id":SITE+"#firma","name":"Emirbey Turizm","url":SITE,"logo":SITE+"assets/img/ikon.png","image":SITE+"assets/img/paylasim.jpg","legalName":F["unvan"]["deger"],"foundingDate":"1993","telephone":"+905323642441","email":F["eposta"]["deger"],"address":{"@type":"PostalAddress","streetAddress":"Ömerağa Mah. Fethiye Cad. Öztalay İşhanı No: 40 K: 1/168","addressLocality":"İzmit","addressRegion":"Kocaeli","addressCountry":"TR"},"areaServed":["Kocaeli","İstanbul","Sakarya"],"openingHours":"Mo-Fr 09:00-17:00"},ensure_ascii=False)
     open(f'site/{ad}','w',encoding='utf-8',newline='\n').write(f"""<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(baslik)}</title><meta name="description" content="{e(acik)}">
@@ -139,6 +139,10 @@ for b_ in B:
     yan=''.join(f'<li><a href="{x["slug"]}.html"{" aria-current=page" if x is b_ else ""}>{ik(x["ikon"])}{x["ad"]}</a></li>' for x in B)
     sayfa(b_['slug']+'.html',f'{b_["ad"]} | Emirbey Turizm',b_['ozet'],bant(b_['ad'],b_['ozet'],b_['gorsel'])+f"""
 <section class="bolum gri"><div class="kap icerikli">{basvuru(b_)}<aside><nav class="yan-menu" aria-label="Talep formları"><h2>Talep formları</h2><ul>{yan}</ul></nav><div class="yan-tel"><h2>Taşıma teklifi mi istiyorsunuz?</h2><p>Teklif formunu doldurun ya da arayın.</p><a href="{TELH}">{ik("tel")}{TEL}</a><a class="dugme beyaz" href="iletisim.html#teklif">Teklif formu</a></div></aside></div></section>""")
+# --- Arama motorları
+SAYFALAR=['','filo.html','hakkimizda.html','iletisim.html']+[x['slug']+'.html' for x in H+B]
+open('site/sitemap.xml','w',encoding='utf-8',newline='\n').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{x}</loc></url>\n' for x in SAYFALAR)+'</urlset>\n')
+open('site/robots.txt','w',encoding='utf-8',newline='\n').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
 print('tamam:',len(H)+len(B)+4,'sayfa','(yayın)' if YAYIN else '(taslak)')
 
 # --- Dosya içeriği değişince adresi de değişsin (?v=), tarayıcı eski görseli göstermesin
