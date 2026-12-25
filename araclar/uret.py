@@ -89,7 +89,7 @@ def sayfa(ad,baslik,acik,govde):
 <title>{e(baslik)}</title><meta name="description" content="{e(acik)}">
 {"" if YAYIN else '<meta name="robots" content="noindex">'}
 <meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(acik)}"><meta property="og:image" content="{SITE}assets/img/paylasim.jpg"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{"" if ad=="index.html" else ad}"><link rel="canonical" href="{SITE}{"" if ad=="index.html" else ad}"><meta property="og:locale" content="tr_TR">
-<link rel="icon" href="assets/img/ikon.png"><link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/stil.css"><script type="application/ld+json">{ld}</script></head>
 <body>{ust(ad)}<main id="icerik">{govde}</main>{alt()}<script src="assets/site.js" defer></script></body></html>""")
 filo=V['filo'];r=V['rakamlar'];b=V['bizKimiz']

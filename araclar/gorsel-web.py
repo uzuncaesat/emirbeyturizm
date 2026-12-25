@@ -23,7 +23,8 @@ def logo():
         l=Image.open(f'gorseller/emirbey-logo-{s}.png');l.resize((640,round(l.height*640/l.width)),Image.LANCZOS).save(f'{O}{d}.webp',lossless=True)
     l=Image.open('gorseller/emirbey-logo-seffaf.png');a=np.asarray(l)[...,3]>40
     c=a[:300].any(0);x0=int(c.argmax());x1=x0+int((~c[x0:]).argmax());e=l.crop((x0,0,x1,300));e=e.crop(e.getbbox())
-    q=Image.new('RGBA',(256,256),'white');k=200/max(e.size);e=e.resize((round(e.width*k),round(e.height*k)),Image.LANCZOS);q.paste(e,((256-e.width)//2,(256-e.height)//2),e);q.convert('RGB').save(O+'ikon.png')
+    q=Image.new('RGBA',(256,256),'white');k=172/max(e.size);e=e.resize((round(e.width*k),round(e.height*k)),Image.LANCZOS);q.paste(e,((256-e.width)//2,(256-e.height)//2),e);q=q.convert('RGB');q.save(O+'ikon.png')
+    q.resize((192,192),Image.LANCZOS).save('site/favicon-192.png');q.resize((180,180),Image.LANCZOS).save('site/apple-touch-icon.png');q.save('site/favicon.ico',sizes=[(16,16),(32,32),(48,48)])
 if __name__=='__main__':
     os.makedirs(O,exist_ok=True)
     N='ana-filo okul personel studyo-kirmizi otobus midibus vip kongre tur kiralama binek ciftkabin'.split()
