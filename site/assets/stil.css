@@ -135,3 +135,4 @@ input[type=range]{appearance:none;width:100%;height:36px;background:linear-gradi
 /* müşteri yorumları: eşit boy kartlar, isim altta */
 .yorum-bolum{padding-bottom:0}.yorum-bolum .yorumlar{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.yorum-bolum blockquote{margin:0;display:flex;flex-direction:column;border:1px solid var(--cizgi);padding:28px}.yorum-bolum blockquote p{color:var(--soluk)}.yorum-bolum footer{margin-top:auto;padding-top:20px;color:var(--lac);font-size:17px;font-weight:800}
 @media(max-width:900px){.yorum-bolum .yorumlar{grid-template-columns:1fr}}
+.yorum-bolum footer small{display:block;margin-top:2px;color:var(--soluk);font-size:14.5px;font-weight:600}
