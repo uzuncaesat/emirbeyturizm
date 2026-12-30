@@ -85,6 +85,18 @@
       "adet": 5,
       "gorsel": "otobus",
       "ornek": false
+    },
+    {
+      "tip": "Binek araç",
+      "model": "Fiat Egea",
+      "gorsel": "binek",
+      "ornek": false
+    },
+    {
+      "tip": "Çift kabin",
+      "model": "Ford Transit",
+      "gorsel": "ciftkabin",
+      "ornek": false
     }
   ],
   "bizKimiz": {

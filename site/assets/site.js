@@ -53,6 +53,13 @@
       window.open(bf.action + '?text=' + encodeURIComponent(satir.join('\n')), '_blank', 'noopener');
     });
   }
+  // kayan otobüs: bölüm ekrana girince bir kez oynar, hareket azaltma açıksa son haliyle durur
+  const sefer = $('.sefer');
+  if (sefer && window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches && sefer.getBoundingClientRect().bottom > 0) {
+    sefer.dataset.canli = 'bekle';
+    const g = new IntersectionObserver(([x]) => { if (x.isIntersecting) { sefer.dataset.canli = 'oyna'; g.disconnect(); } }, { threshold: .5 });
+    g.observe(sefer);
+  }
   // kişi sayısına göre araç
   const k = $('.secici');
   if (k) {
